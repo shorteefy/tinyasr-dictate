@@ -1,0 +1,25 @@
+{
+  "hotkey": "ctrl+shift+space",
+  "mode": "toggle",
+  "cancel_key": "escape",
+  "streaming": true,
+  "live_mode": "end",
+  "language": "en",
+  "model": "models/en-ru-uk.tzf.gz",
+  "vad_model": "models/silero_vad.onnx.gz",
+  "beam": 1,
+  "threads": 4,
+  "sound_cues": true,
+  "show_pill": true,
+  "pill_style": "dot",
+  "append_trailing_space": true,
+  "restore_clipboard": true,
+  "context_words": "",
+  "cleanup": {
+    "enabled": false,
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    "api_key_env": "GEMINI_API_KEY",
+    "model": "gemini-2.5-flash-lite",
+    "prompt": "Clean up this dictated speech into crisp, natural written text. Remove filler words (um, uh, like), fix self-corrections, and format cleanly. Preserve the exact meaning and tone. Return ONLY the cleaned text with no preamble."
+  }
+}
