@@ -4,13 +4,15 @@ import path from "node:path";
 import zlib from "node:zlib";
 import readline from "node:readline";
 import { performance } from "node:perf_hooks";
+import { fileURLToPath } from "node:url";
 import { Worker } from "node:worker_threads";
 
-const BASE_DIR = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"));
+const BASE_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 function loadConfig() {
   const cfgPath = path.join(BASE_DIR, "config.json");
-  return JSON.parse(fs.readFileSync(cfgPath, "utf8"));
+  if (fs.existsSync(cfgPath)) return JSON.parse(fs.readFileSync(cfgPath, "utf8"));
+  return JSON.parse(fs.readFileSync(path.join(BASE_DIR, "config.example.json"), "utf8"));
 }
 
 function readModelBytes(relPath) {
